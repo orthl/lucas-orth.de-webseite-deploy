@@ -27,6 +27,7 @@
   --r-max: 1200px;
   --r-rand: clamp(20px, 4vw, 48px);
   --r-kopf-h: 72px;
+  --r-t-menue: 17px;                         /* Menü am Desktop, überall gleich groß (Lucas 19.12.2026) */
   --r-fuss-bg: transparent;
   --r-fuss-ink: var(--r-ink);
   --r-fuss-mute: var(--r-mute);
@@ -67,7 +68,7 @@
 .r-nav > ul { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .r-nav li { position: relative; list-style: none; }
 .r-nav > ul > li > a, .r-nav__sub-knopf { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; box-sizing: border-box;
-  border: 0; border-radius: var(--r-radius); background: none; color: var(--r-ink); font: 400 var(--r-t-klein)/1.2 var(--r-font); text-decoration: none; cursor: pointer; white-space: nowrap; }
+  border: 0; border-radius: var(--r-radius); background: none; color: var(--r-ink); font: 400 var(--r-t-menue)/1.2 var(--r-font); text-decoration: none; cursor: pointer; white-space: nowrap; }
 .r-nav > ul > li > a:hover, .r-nav__sub-knopf:hover { color: var(--r-hover); text-decoration: underline; text-underline-offset: 4px; }
 .r-nav a[aria-current="page"], .r-nav__sub-knopf.is-aktuell { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
 .r-nav__sub-knopf svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .2s; }
@@ -75,10 +76,10 @@
 .r-nav__sub { position: absolute; left: 0; top: calc(100% + 6px); z-index: 10; min-width: 300px; margin: 0; padding: 8px; list-style: none;
   background: var(--r-bg); border: 1px solid var(--r-linie); border-radius: var(--r-radius); }
 .r-nav__sub[hidden] { display: none; }
-.r-nav__sub a { display: block; padding: 10px 12px; border-radius: var(--r-radius); color: var(--r-ink); font: 400 var(--r-t-klein)/1.3 var(--r-font); text-decoration: none; }
+.r-nav__sub a { display: block; padding: 10px 12px; border-radius: var(--r-radius); color: var(--r-ink); font: 400 var(--r-t-menue)/1.3 var(--r-font); text-decoration: none; }
 .r-nav__sub a span { display: block; margin-top: 2px; color: var(--r-mute); }
 .r-nav__sub a:hover, .r-nav__sub a[aria-current="page"] { color: var(--r-hover); text-decoration: underline; text-underline-offset: 4px; }
-.r-kopf__cta { min-height: 48px; margin-left: 8px; flex: none; white-space: nowrap; }
+.r-kopf__cta { font-size: max(var(--r-t-text), var(--r-t-menue)); min-height: 48px; margin-left: 8px; flex: none; white-space: nowrap; }
 .r-menuknopf { display: none; align-items: center; gap: 12px; min-height: 44px; padding: calc(4px + var(--r-knopf-ausgleich, 0em)) 16px calc(4px - var(--r-knopf-ausgleich, 0em)); border: 1px solid var(--r-ink); border-radius: var(--r-radius);
   background: none; color: var(--r-ink); font: 400 var(--r-t-klein)/1 var(--r-font); cursor: pointer; flex: none; }
 .r-menuknopf[aria-expanded="true"] { background: var(--r-ink); color: var(--r-bg); }
@@ -114,12 +115,13 @@
 html.r-leiste-offen { overflow: hidden; }
 html.r-leiste-offen body { position: fixed; left: 0; right: 0; overflow: hidden; }
 
+@media (max-width: 1240px) { .r-kopf { --r-t-menue: 16px; } }
 @media (max-width: 1100px) and (min-width: 861px) {
   .r-nav > ul > li > a, .r-nav__sub-knopf { padding: 0 8px; }
   .r-kopf__cta { padding-inline: 16px; }
 }
-/* kopf_eng: Seiten, deren Navigation erst ab 1021 px neben Logo und Hauptknopf passt. Darunter: Logo, Hauptknopf, „Menü“. */
-@media (max-width: 1020px) and (min-width: 861px) {
+/* kopf_eng: Seiten, deren Navigation erst ab 1101 px neben Logo und Hauptknopf passt. Darunter: Logo, Hauptknopf, „Menü“. */
+@media (max-width: 1100px) and (min-width: 861px) {
   .r-kopf--eng .r-nav { display: none; }
   .r-kopf--eng .r-menuknopf { display: inline-flex; margin-left: 8px; }
 }
