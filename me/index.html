@@ -8,6 +8,7 @@
 <meta name="description" content="Visitenkarte von Lucas Orth: Kontakt speichern, Begrüßung anhören, Geschäftsfelder.">
 <meta name="theme-color" content="#f2efe8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 </head>
@@ -17,13 +18,7 @@
   <div class="mc__lang" role="group" aria-label="Sprache"><button type="button" data-lang="de" aria-pressed="true">DE</button><span aria-hidden="true">·</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 
   <header class="mc__hero">
-    <div class="mc__avatar"><img src="/img/lucas-cutout-320.webp" width="320" height="412" alt="Porträt von Lucas Orth"></div>
-    <button class="mc__audio" type="button" id="mc-audio" aria-pressed="false">
-      <span class="mc__play" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-      <span class="mc__audio-txt"><b data-de="Hören Sie kurz rein" data-en="Take a quick listen">Hören Sie kurz rein</b><small data-de="30 Sek. Begrüßung" data-en="30 sec. greeting (German)">30 Sek. Begrüßung</small></span>
-      <span class="mc__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-    </button>
-    <audio id="mc-player" preload="none" src="/me/begruessung.mp3"></audio>
+    <div class="mc__avatar"><img src="/rahmen/lucas-orth-kopf-256.webp" srcset="/rahmen/lucas-orth-kopf-128.webp 128w, /rahmen/lucas-orth-kopf-256.webp 256w" sizes="168px" width="256" height="256" alt="Porträt von Lucas Orth"></div>
     <h1>Lucas Orth</h1>
     <p class="mc__claim" data-de="Wirtschaftsinformatiker aus Losheim am See. Kundenbindung, Handschrift, Webseiten und IT." data-en="IT specialist from Losheim am See, Germany. Customer retention, handwriting, websites and IT.">Wirtschaftsinformatiker aus Losheim am See. Kundenbindung, Handschrift, Webseiten und IT.</p>
     <p class="mc__proof" data-de="100+ IT-Projekte seit 2019" data-en="100+ IT projects since 2019">100+ IT-Projekte seit 2019</p>
@@ -65,10 +60,6 @@
 </main>
 <script>
 (function(){
-  const a=document.getElementById('mc-player'),b=document.getElementById('mc-audio');
-  b.addEventListener('click',()=>{if(a.paused){a.currentTime=0;a.play().catch(()=>{})}else a.pause()});
-  a.addEventListener('play',()=>{b.classList.add('is-playing');b.setAttribute('aria-pressed','true')});
-  ['pause','ended'].forEach(e=>a.addEventListener(e,()=>{b.classList.remove('is-playing');b.setAttribute('aria-pressed','false')}));
   const setLang=l=>{document.documentElement.lang=l;
     document.querySelectorAll('[data-de]').forEach(el=>{const t=el.getAttribute('data-'+l);if(t!==null)el.textContent=t});
     document.querySelectorAll('[data-de-aria]').forEach(el=>el.setAttribute('aria-label',el.getAttribute('data-'+l+'-aria')));

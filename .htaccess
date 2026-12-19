@@ -51,3 +51,11 @@ ErrorDocument 404 /404.html
   ExpiresByType application/xml "access plus 1 day"
   ExpiresByType text/plain "access plus 1 day"
 </IfModule>
+
+# AGB-PDF nie indexieren (RAHMEN §8). Achtung Plesk: liefert nginx die PDF direkt aus, greift dieser Header nicht;
+# dann in Plesk unter „Apache & nginx“ für *.pdf setzen.
+<IfModule mod_headers.c>
+  <FilesMatch "\.pdf$">
+    Header set X-Robots-Tag "noindex, follow"
+  </FilesMatch>
+</IfModule>
