@@ -50,11 +50,15 @@
     document.addEventListener('click', e => { if (nav.classList.contains('is-open') && !nav.contains(e.target)) set(false) });
   }
 
-  /* references: arrow buttons scroll the strip */
-  const rs = document.getElementById('ref-scroll');
-  if (rs) document.querySelectorAll('.refs-nav button').forEach(b => b.addEventListener('click', () => {
-    const c = rs.querySelector('.ref'); rs.scrollBy({ left: (c ? c.offsetWidth + 24 : 360) * Number(b.dataset.dir), behavior: reduced() ? 'auto' : 'smooth' });
-  }));
+  /* reviews: on phones the first six, the button shows the rest */
+  const st = document.getElementById('stimmen'), mehr = document.querySelector('.stimmen__mehr');
+  if (st && mehr) {
+    st.classList.add('ist-kurz'); mehr.hidden = false;
+    mehr.addEventListener('click', () => {
+      st.classList.remove('ist-kurz'); mehr.hidden = true;
+      const n = st.children[6]; n.tabIndex = -1; n.focus({ preventScroll: true });
+    });
+  }
 
   const io = 'IntersectionObserver' in window;
   /* the marquee band only runs while it is on screen */
