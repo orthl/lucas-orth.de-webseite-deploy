@@ -650,6 +650,7 @@ section[id]{scroll-margin-top:140px}
 .ref--more li.ref--more-etc{background:none;border:0;box-shadow:none;color:#fff;opacity:.85;padding-left:2px;font-style:normal}
 
 .foot__tagline{color:var(--muted);margin-top:14px;font-size:15px}
+.foot__tel{margin-top:6px;font-size:15px}.foot__tel a{color:var(--ink);text-decoration:none;font-weight:500}.foot__tel a:hover{text-decoration:underline}
 .band.is-off .band__track{animation-play-state:paused}
 .legal h3{font-size:18px;margin:26px 0 8px}
 .legal h4{font-size:16px;margin:20px 0 6px}
