@@ -50,15 +50,15 @@
     document.addEventListener('click', e => { if (nav.classList.contains('is-open') && !nav.contains(e.target)) set(false) });
   }
 
-  /* reviews: on phones the first six, the button shows the rest */
-  const st = document.getElementById('stimmen'), mehr = document.querySelector('.stimmen__mehr');
-  if (st && mehr) {
-    st.classList.add('ist-kurz'); mehr.hidden = false;
-    mehr.addEventListener('click', () => {
-      st.classList.remove('ist-kurz'); mehr.hidden = true;
-      const n = st.children[6]; n.tabIndex = -1; n.focus({ preventScroll: true });
-    });
-  }
+  /* reviews: each click on "Mehr laden" shows the next block (phones: first the rest of block one, too) */
+  const mehr = document.querySelector('.stimmen__mehr');
+  if (mehr) mehr.addEventListener('click', () => {
+    const box = document.getElementById('stimmen'), vorher = [...box.querySelectorAll('.stimme')].filter(e => e.offsetParent).length;
+    box.classList.add('ist-mehr');
+    box.querySelector('.stimmen:not(.ist-auf)').classList.add('ist-auf');
+    mehr.hidden = !box.querySelector('.stimmen:not(.ist-auf)');
+    const n = box.querySelectorAll('.stimme')[vorher]; n.tabIndex = -1; n.focus({ preventScroll: true });
+  });
 
   const io = 'IntersectionObserver' in window;
   /* the marquee band only runs while it is on screen */

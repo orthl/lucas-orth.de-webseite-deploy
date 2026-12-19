@@ -249,6 +249,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 }
 
 /* references: one horizontal row to scroll */
+.stimmen:not(.ist-auf){display:none}
 .stimmen{list-style:none;margin:0;padding:0;columns:3;column-gap:24px}
 .stimme{break-inside:avoid;margin:0 0 24px;padding:20px 22px;background:var(--paper);border:1.5px solid var(--ink);border-radius:8px}
 .stimme:focus{outline:0}
@@ -256,9 +257,12 @@ section{padding:clamp(72px,9vw,128px) 0}
 .stimme blockquote{margin:8px 0 0;font-size:17px;line-height:1.5}
 .stimme__wer{margin:12px 0 0;font-size:16px;line-height:1.35}
 .stimme__wer span{display:block;color:var(--muted)}
-.stimmen__mehr{display:none;background:var(--paper)}
+.stimmen__mehr{display:flex;margin:24px auto 0;min-width:240px;background:var(--paper)}
+.stimmen__mehr[hidden]{display:none}
+@media (scripting:none){.stimmen:not(.ist-auf){display:block}.stimmen__mehr{display:none}}
 @media (max-width:1020px){.stimmen{columns:2}}
-@media (max-width:680px){.stimmen{columns:1}.stimme{margin-bottom:16px}.stimmen.ist-kurz .stimme:nth-child(n+7){display:none}.stimmen__mehr:not([hidden]){display:flex;width:100%;margin-top:8px}}
+@media (max-width:680px){.stimmen{columns:1}.stimme{margin-bottom:16px}.stimmen__mehr{width:100%}}
+@media (max-width:680px) and (scripting:enabled){#stimmen:not(.ist-mehr) .stimme:nth-child(n+4){display:none}}
 
 /* about: one column to read, then the years from left to right */
 .cv{display:block}
